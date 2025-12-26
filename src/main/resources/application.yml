@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: blogsite-gateway
+  main:
+    web-application-type: reactive
+
+  cloud:
+    gateway:
+      routes:
+        - id: blogsitems
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/v1.0/blogsite/**
